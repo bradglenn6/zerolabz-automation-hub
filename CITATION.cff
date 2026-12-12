@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software or reference its architecture in your research, please cite it using the metadata below."
+type: software
+title: "ZeroLabz Automation Hub"
+abstract: "Industrial telemetry and edge orchestration monorepo pairing sub-millisecond Modbus TCP acquisition with out-of-process post-quantum cryptography (PQC) sealing (SPEC-LATTICE-WIRE-02) via /dev/shm SPSC and Unix Domain Socket memfd IPC rings."
+version: 0.1.0
+date-released: "2026-12-12"
+license: Apache-2.0
+repository-code: "https://github.com/bradglenn6/zerolabz-automation-hub"
+url: "https://zrolabz.com"
+authors:
+  - family-names: "Jones"
+    given-names: "Bradley"
+    orcid: "https://orcid.org/0000-0002-5071-9051"
+    affiliation: "ZeroLabz"
+    email: "dev@zrolabz.com"
+keywords:
+  - post-quantum-cryptography
+  - zero-trust
+  - modbus-tcp
+  - edge-computing
+  - industrial-iot
+  - typescript
+  - SPEC-LATTICE-WIRE-02
