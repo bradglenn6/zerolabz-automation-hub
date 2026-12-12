@@ -1,0 +1,13 @@
+{
+  "name": "zerolabz-automation-hub",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:ui": "npm run dev -w @zerolabz/hub-ui",
+    "dev:edge": "npm run dev -w @zerolabz/edge-daemon",
+    "build:ui": "npm run build -w @zerolabz/hub-ui",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}
