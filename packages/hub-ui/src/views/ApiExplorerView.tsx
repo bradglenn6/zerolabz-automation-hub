@@ -31,7 +31,7 @@ const ENDPOINTS: EndpointConfig[] = [
     },
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': 'Bearer zl_live_pqc99482fa8102',
+      'Authorization': 'Bearer <YOUR_ZEROLABZ_API_KEY>',
       'X-ZeroLabz-Client': 'Edge-Node-Gateway-v2'
     }
   },
@@ -55,7 +55,7 @@ const ENDPOINTS: EndpointConfig[] = [
     },
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': 'Bearer zl_live_pqc99482fa8102',
+      'Authorization': 'Bearer <YOUR_ZEROLABZ_API_KEY>',
       'X-QoS-Level': '1'
     }
   },
@@ -76,7 +76,7 @@ const ENDPOINTS: EndpointConfig[] = [
     },
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': 'Bearer zl_live_pqc99482fa8102',
+      'Authorization': 'Bearer <YOUR_ZEROLABZ_API_KEY>',
       'X-Target-SLA-Us': '350'
     }
   },
@@ -104,7 +104,7 @@ const ENDPOINTS: EndpointConfig[] = [
     description: 'Returns decentralized health status, ingress throughput, and mean edge latency across AWS, Azure, GCP, and Baremetal nodes.',
     defaultBody: {},
     headers: {
-      'Authorization': 'Bearer zl_live_pqc99482fa8102'
+      'Authorization': 'Bearer <YOUR_ZEROLABZ_API_KEY>'
     }
   }
 ];
@@ -212,15 +212,15 @@ export const ApiExplorerView: React.FC = () => {
     const url = `https://api.zerolabz.io${selectedEndpoint.path}`;
     if (activeCodeLang === 'curl') {
       if (selectedEndpoint.method === 'GET') {
-        return `curl -X GET "${url}" \\\n  -H "Authorization: Bearer zl_live_pqc99482fa8102"`;
+        return `curl -X GET "${url}" \\\n  -H "Authorization: Bearer <YOUR_ZEROLABZ_API_KEY>"`;
       }
-      return `curl -X POST "${url}" \\\n  -H "Content-Type: application/json" \\\n  -H "Authorization: Bearer zl_live_pqc99482fa8102" \\\n  -d '${requestBodyText.replace(/\n/g, '')}'`;
+      return `curl -X POST "${url}" \\\n  -H "Content-Type: application/json" \\\n  -H "Authorization: Bearer <YOUR_ZEROLABZ_API_KEY>" \\\n  -d '${requestBodyText.replace(/\n/g, '')}'`;
     } else if (activeCodeLang === 'python') {
-      return `import httpx\n\nurl = "${url}"\nheaders = {\n    "Authorization": "Bearer zl_live_pqc99482fa8102",\n    "Content-Type": "application/json"\n}\npayload = ${requestBodyText || '{}'}\n\nwith httpx.Client(http2=True) as client:\n    response = client.${selectedEndpoint.method.toLowerCase()}(url, json=payload, headers=headers)\n    print(response.headers.get("x-zerolabz-decision-latency"))\n    print(response.json())`;
+      return `import httpx\n\nurl = "${url}"\nheaders = {\n    "Authorization": "Bearer <YOUR_ZEROLABZ_API_KEY>",\n    "Content-Type": "application/json"\n}\npayload = ${requestBodyText || '{}'}\n\nwith httpx.Client(http2=True) as client:\n    response = client.${selectedEndpoint.method.toLowerCase()}(url, json=payload, headers=headers)\n    print(response.headers.get("x-zerolabz-decision-latency"))\n    print(response.json())`;
     } else if (activeCodeLang === 'node') {
-      return `import fetch from 'node-fetch';\n\nconst response = await fetch("${url}", {\n  method: "${selectedEndpoint.method}",\n  headers: {\n    "Authorization": "Bearer zl_live_pqc99482fa8102",\n    "Content-Type": "application/json"\n  },\n  body: ${selectedEndpoint.method === 'POST' ? JSON.stringify(requestBodyText) : 'undefined'}\n});\n\nconst data = await response.json();\nconsole.log(data);`;
+      return `import fetch from 'node-fetch';\n\nconst response = await fetch("${url}", {\n  method: "${selectedEndpoint.method}",\n  headers: {\n    "Authorization": "Bearer <YOUR_ZEROLABZ_API_KEY>",\n    "Content-Type": "application/json"\n  },\n  body: ${selectedEndpoint.method === 'POST' ? JSON.stringify(requestBodyText) : 'undefined'}\n});\n\nconst data = await response.json();\nconsole.log(data);`;
     } else {
-      return `package main\n\nimport (\n\t"bytes"\n\t"fmt"\n\t"net/http"\n\t"io"\n)\n\nfunc main() {\n\turl := "${url}"\n\tpayload := []byte(\`${requestBodyText}\`)\n\treq, _ := http.NewRequest("${selectedEndpoint.method}", url, bytes.NewBuffer(payload))\n\treq.Header.Set("Authorization", "Bearer zl_live_pqc99482fa8102")\n\treq.Header.Set("Content-Type", "application/json")\n\n\tclient := &http.Client{}\n\tresp, _ := client.Do(req)\n\tdefer resp.Body.Close()\n\tbody, _ := io.ReadAll(resp.Body)\n\tfmt.Println(string(body))\n}`;
+      return `package main\n\nimport (\n\t"bytes"\n\t"fmt"\n\t"net/http"\n\t"io"\n)\n\nfunc main() {\n\turl := "${url}"\n\tpayload := []byte(\`${requestBodyText}\`)\n\treq, _ := http.NewRequest("${selectedEndpoint.method}", url, bytes.NewBuffer(payload))\n\treq.Header.Set("Authorization", "Bearer <YOUR_ZEROLABZ_API_KEY>")\n\treq.Header.Set("Content-Type", "application/json")\n\n\tclient := &http.Client{}\n\tresp, _ := client.Do(req)\n\tdefer resp.Body.Close()\n\tbody, _ := io.ReadAll(resp.Body)\n\tfmt.Println(string(body))\n}`;
     }
   };
 
